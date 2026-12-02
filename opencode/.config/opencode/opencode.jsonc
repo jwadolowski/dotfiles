@@ -2,12 +2,12 @@
   // Theme and keybinds live in cli.json, the terminal client config.
   "$schema": "https://opencode.ai/config.json",
 
-  "model": "openrouter/moonshotai/kimi-k3",
+  "model": "openrouter/moonshotai/kimi-k3.1-pro",
 
   // Used by opencode's built-in title and summary agents, which name sessions
   // and write compaction summaries. Without it they fall back to the model
   // above.
-  "small_model": "openrouter/google/gemini-2.5-flash-lite",
+  "small_model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
 
   "default_agent": "plan",
 
@@ -19,7 +19,7 @@
   "agents": {
     // Fast and cheap for edits.
     "build": {
-      "model": "openrouter/deepseek/deepseek-v4.1-flash",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
     },
 
     // Read-only agents, so a cheap model is fine - but not the cheapest, since
@@ -29,11 +29,11 @@
     // this file, and the vendoring step strips the model key upstream ships.
     "cavecrew-investigator": {
       "mode": "subagent",
-      "model": "openrouter/deepseek/deepseek-v4.1-flash",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
     },
     "cavecrew-reviewer": {
       "mode": "subagent",
-      "model": "openrouter/deepseek/deepseek-v4.1-flash",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
     },
 
     // Writes files, so it keeps the default model.
