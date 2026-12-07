@@ -18,7 +18,7 @@ targets:
     repo: brave/brave-search-skills
     track: branch
     ref: main
-    pin: 62793e0c49ed2fc7c8f0c99a8ab8898abdf32a1d
+    pin: f6ca7fe53fe841a68f70c6221b8f3056c46bfeaf
     copy:
       - from: skills
         to: opencode/.config/opencode/skills
