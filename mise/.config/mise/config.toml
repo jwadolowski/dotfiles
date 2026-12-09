@@ -4,7 +4,7 @@ java = ["temurin-21"]
 node = ["lts"]
 ruby = ["4"]
 python = ["3", "3.8"]
-neovim = ["0.12"]
+neovim = ["0.13.0"]
 
 [settings]
 trusted_config_paths = ["~/projects"]
