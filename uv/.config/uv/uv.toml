@@ -1,2 +1,2 @@
 [pip]
-exclude-newer = "7d"
+exclude-newer = "2d"
