@@ -4,11 +4,6 @@
 
   "model": "openrouter/moonshotai/kimi-k3.1-pro",
 
-  // Used by opencode's built-in title and summary agents, which name sessions
-  // and write compaction summaries. Without it they fall back to the model
-  // above.
-  "small_model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
-
   "default_agent": "plan",
 
   // Vendored caveman ruleset (see vendor.yaml), kept out of AGENTS.md so that
@@ -17,9 +12,18 @@
   "instructions": ["~/.config/opencode/rules/caveman.md"],
 
   "agents": {
-    // Fast and cheap for edits.
+    // Hidden maintenance agents: they name sessions and write compaction
+    // summaries. Without explicit models they fall back to the session model.
+    "title": {
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+    },
+    "compaction": {
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+    },
+
+    // Fast and cheap for edits. The 1214 update targets coding agents.
     "build": {
-      "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
     },
 
     // Read-only agents, so a cheap model is fine - but not the cheapest, since
@@ -29,11 +33,11 @@
     // this file, and the vendoring step strips the model key upstream ships.
     "cavecrew-investigator": {
       "mode": "subagent",
-      "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
     },
     "cavecrew-reviewer": {
       "mode": "subagent",
-      "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
     },
 
     // Writes files, so it keeps the default model.
